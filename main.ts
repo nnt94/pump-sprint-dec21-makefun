@@ -19,39 +19,39 @@ const CURVE_FEE = 0.0125; // protocol + creator share, used to value exits
 
 const P = {
   window: 90, // entry lookback in slots (~36 s)
-  minNetSol: 3.0, // net buy SOL inside the window
-  minGrossBuySol: 4.5,
-  minHalfNetSol: 0.6, // each half of the window must stay net-positive
-  minBuys: 10,
-  minBuyers: 10,
-  maxSellShare: 0.22, // sell SOL / buy SOL inside the window
-  minPriceUp: 0.08,
-  maxPriceUp: 0.65, // anti-chase cap
-  pullbackLow: 0.88, // price vs window high: buy the dip, not the top
-  pullbackHigh: 0.97,
-  maxBuyerShare: 0.3,
+  minNetSol: 4.0, // net buy SOL inside the window
+  minGrossBuySol: 6.0,
+  minHalfNetSol: 1.0, // each half of the window must stay net-positive
+  minBuys: 12,
+  minBuyers: 12,
+  maxSellShare: 0.18, // sell SOL / buy SOL inside the window
+  minPriceUp: 0.1,
+  maxPriceUp: 0.5, // anti-chase cap
+  pullbackLow: 0.9, // price vs window high: buy the dip, not the top
+  pullbackHigh: 0.96,
+  maxBuyerShare: 0.28,
   creatorSellSol: 0.2, // any creator sell this large vetoes entry
-  minRealSol: 10,
-  maxRealSol: 60,
-  minAgeSlots: 900,
-  initialSol: 0.9, // further capped by the 1%-of-reserve order cap
-  addSol: 0.35,
-  targetSol: 1.6, // most SOL into one position, adds included
+  minRealSol: 15,
+  maxRealSol: 50,
+  minAgeSlots: 1200,
+  initialSol: 0.45, // further capped by the 1%-of-reserve order cap
+  addSol: 0.2,
+  targetSol: 1.0, // most SOL into one position, adds included
   minOrderSol: 0.04,
   buySlipBps: 700,
-  stopRatio: 0.92, // exit when close value / cost falls to this
-  trailArm: 1.12,
-  trailKeep: 0.88,
-  tp1Ratio: 1.35, // sell half
-  tp2Ratio: 2.2, // sell half of the rest
+  stopRatio: 0.95, // exit when close value / cost falls to this
+  trailArm: 1.08,
+  trailKeep: 0.92,
+  tp1Ratio: 1.25, // sell half
+  tp2Ratio: 2.0, // sell half of the rest
   fadeWindow: 25,
-  fadeNetSol: 0.7,
-  bigSellSol: 1.5,
-  maxHoldSlots: 1800,
-  hardHoldSlots: 3600,
+  fadeNetSol: 0.5,
+  bigSellSol: 1.2,
+  maxHoldSlots: 1200,
+  hardHoldSlots: 2700,
   cooldownSlots: 2000,
   maxExposureSol: 3.5,
-  probeSol: 0.02,
+  probeSol: 0.011, // just above the 0.01 SOL round-trip guardrail minimum
   probeEverySlots: 5000, // pace 4 guardrail coins per interval
   guardrailCoins: 20,
 };
